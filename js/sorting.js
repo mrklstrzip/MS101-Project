@@ -1,3 +1,196 @@
-function sortView(){return head(3)+concepts([['Bubble sort','Compare adjacent values and swap out-of-order pairs.'],['Selection sort','Select the smallest remaining value each pass.'],['Linear search','Check elements in order until a match is found.'],['Binary search','Repeatedly halve a sorted search range.']])+`<section class="card"><h2>Sorting & searching lab</h2><p class="subtle">Enter comma-separated numbers. Binary search sorts the values first.</p><div class="form-grid">${input('numbers','Number list','8, 3, 5, 1, 9')}${input('target','Search target','5','number')}</div><div class="actions"><button class="btn primary" data-action="bubble">Bubble sort</button><button class="btn" data-action="selection">Selection sort</button><button class="btn" data-action="linear">Linear search</button><button class="btn" data-action="binary">Binary search</button></div><div class="visual-array" id="arrayView"></div><div class="result" id="sortOut"></div></section>`}
+function sortView() {
+  const bubbleForm = input('bubbleNumbers', 'Numbers separated by commas', '8, 3, 5, 1, 7');
+  const selectionForm = input('selectionNumbers', 'Numbers separated by commas', '29, 10, 14, 37, 13');
+  const linearForm = `<div class="sort-form-grid">${input('linearNumbers', 'List of numbers', '12, 7, 19, 3, 25')}${input('linearTarget', 'Target value', '19', 'number')}</div>`;
+  const binaryForm = `<div class="sort-form-grid">${input('binaryNumbers', 'List of numbers', '42, 8, 16, 23, 4, 15')}${input('binaryTarget', 'Target value', '23', 'number')}</div>`;
 
-function sortRun(kind){let a=listNums(),steps=[];if(kind==='bubble'||kind==='selection'){let original=[...a];if(kind==='bubble'){for(let i=0;i<a.length;i++)for(let j=0;j<a.length-i-1;j++){steps.push(`Compare ${a[j]} and ${a[j+1]}.`);if(a[j]>a[j+1]){[a[j],a[j+1]]=[a[j+1],a[j]];steps.push(`Swap → ${a.join(', ')}.`)}}}else{for(let i=0;i<a.length;i++){let m=i;for(let j=i+1;j<a.length;j++){steps.push(`Compare ${a[j]} with current minimum ${a[m]}.`);if(a[j]<a[m])m=j}if(m!==i){[a[i],a[m]]=[a[m],a[i]];steps.push(`Place ${a[i]} at position ${i}; array: ${a.join(', ')}.`)}}}$('#arrayView').innerHTML=a.map((n,i)=>`<span class="array-chip">${esc(n)}</span>`).join('');show('sortOut',`<b>${kind==='bubble'?'Bubble':'Selection'} sort result: [${a.join(', ')}]</b><ol class="steps">${steps.slice(0,35).map(s=>`<li>${esc(s)}</li>`).join('')}${steps.length>35?`<li>${steps.length-35} more steps omitted from view.</li>`:''}</ol>`)}else{let target=Number($('#target').value);if(!Number.isFinite(target))throw Error('Enter a valid target value.');let check=[],found=-1;if(kind==='linear'){for(let i=0;i<a.length;i++){check.push(`Check index ${i}: ${a[i]}.`);if(a[i]===target){found=i;break}}}else{a.sort((x,y)=>x-y);let lo=0,hi=a.length-1;while(lo<=hi){let mid=Math.floor((lo+hi)/2);check.push(`Range ${lo}–${hi}: middle index ${mid} is ${a[mid]}.`);if(a[mid]===target){found=mid;break}if(a[mid]<target)lo=mid+1;else hi=mid-1}}$('#arrayView').innerHTML=a.map((n,i)=>`<span class="array-chip ${i===found?'found':''}">${esc(n)}</span>`).join('');show('sortOut',`<b>${kind==='binary'?'Sorted list: ['+a.join(', ')+'] · ':''}${found<0?'Not found':'Found '+target+' at index '+found}</b><ol class="steps">${check.map(s=>`<li>${esc(s)}</li>`).join('')||'<li>No values to check.</li>'}</ol>`)}}
+  return head(3)
+    + `<div class="sort-legend" aria-label="Step colors">
+        <span><i class="legend-current"></i>Currently comparing</span>
+        <span><i class="legend-eliminated"></i>Eliminated</span>
+        <span><i class="legend-available"></i>Available</span>
+      </div>
+      <div class="sorting-grid">
+        ${sortCard('COMPARE ADJACENT VALUES', 'Bubble Sort', 'Larger values “bubble” right through repeated adjacent swaps.', bubbleForm, 'Sort Using Bubble Sort', 'bubble')}
+        ${sortCard('SELECT THE MINIMUM', 'Selection Sort', 'Find the smallest unsorted value and place it in its final position.', selectionForm, 'Sort Using Selection Sort', 'selection')}
+        ${sortCard('CHECK EACH VALUE', 'Linear Search', 'Inspect values from left to right until the target is found.', linearForm, 'Search Using Linear Search', 'linear')}
+        ${sortCard('DIVIDE THE SEARCH RANGE', 'Binary Search', 'Sort the list, inspect its middle, and eliminate half the remaining values.', binaryForm, 'Search Using Binary Search', 'binary')}
+      </div>
+      <footer class="page-footer"><span>Discrete Math Learning Hub</span><span>Built for active learning</span></footer>`;
+}
+
+function sortCard(kicker, title, description, form, buttonText, action) {
+  return `<section class="card sort-card">
+    <p class="eyebrow">${kicker}</p>
+    <h2>${title}</h2>
+    <p class="subtle">${description}</p>
+    ${form}
+    <div class="actions"><button class="btn primary" data-action="${action}">${buttonText}</button></div>
+    <div class="sort-answer" id="${action}Out"></div>
+    <div class="sort-step-list" id="${action}Steps"></div>
+  </section>`;
+}
+
+function readSortNumbers(id) {
+  const raw = $('#' + id).value.trim();
+  if (!raw) throw Error('Enter at least one number.');
+
+  const values = raw.split(',').map(value => Number(value.trim()));
+  if (values.some(value => !Number.isFinite(value))) {
+    throw Error('Use valid numbers separated by commas.');
+  }
+  return values;
+}
+
+function sortNumberRow(values, { active = [], eliminated = [], found = -1 } = {}) {
+  return `<div class="sort-number-row">${values.map((value, index) => {
+    const state = index === found
+      ? 'found'
+      : active.includes(index)
+        ? 'active'
+        : eliminated.includes(index)
+          ? 'eliminated'
+          : '';
+    return `<span class="sort-number ${state}"><b>${esc(value)}</b><small>${index}</small></span>`;
+  }).join('')}</div>`;
+}
+
+function sortStepList(id, steps) {
+  const container = $('#' + id);
+  container.innerHTML = `<ol class="sort-steps">${steps.map((step, index) => `<li class="sort-step">
+    <span class="sort-step-count">${index + 1}</span>
+    <div class="sort-step-content"><p>${esc(step.text)}</p>${sortNumberRow(step.values, step)}</div>
+  </li>`).join('')}</ol>`;
+}
+
+function sortAnswer(id, label, value) {
+  const answer = $('#' + id);
+  answer.className = 'sort-answer';
+  answer.innerHTML = `<span>${label}</span><strong>${value}</strong>`;
+}
+
+function sortRun(kind) {
+  const configs = {
+    bubble: { input: 'bubbleNumbers', answer: 'bubbleOut', steps: 'bubbleSteps' },
+    selection: { input: 'selectionNumbers', answer: 'selectionOut', steps: 'selectionSteps' },
+    linear: { input: 'linearNumbers', target: 'linearTarget', answer: 'linearOut', steps: 'linearSteps' },
+    binary: { input: 'binaryNumbers', target: 'binaryTarget', answer: 'binaryOut', steps: 'binarySteps' },
+  };
+  const config = configs[kind];
+  const values = readSortNumbers(config.input);
+  const steps = [];
+
+  if (kind === 'bubble') {
+    const array = [...values];
+    for (let pass = 0; pass < array.length; pass++) {
+      let swapped = false;
+      for (let index = 0; index < array.length - pass - 1; index++) {
+        const left = array[index];
+        const right = array[index + 1];
+        if (left > right) {
+          [array[index], array[index + 1]] = [right, left];
+          swapped = true;
+          steps.push({
+            text: `${left} > ${right}, so swap them.`,
+            values: [...array],
+            active: [index, index + 1],
+          });
+        } else {
+          steps.push({
+            text: `Compare ${left} and ${right}. ${left} ≤ ${right}, so keep them in place.`,
+            values: [...array],
+            active: [index, index + 1],
+          });
+        }
+      }
+      if (!swapped) break;
+    }
+    steps.push({ text: `Sorting complete: [${array.join(', ')}].`, values: array });
+    sortAnswer(config.answer, 'SORTED ARRAY', `[${array.join(', ')}]`);
+    sortStepList(config.steps, steps);
+    return;
+  }
+
+  if (kind === 'selection') {
+    const array = [...values];
+    const sorted = [];
+    steps.push({ text: `Start with [${array.join(', ')}].`, values: [...array] });
+    for (let start = 0; start < array.length; start++) {
+      let minimum = start;
+      for (let index = start + 1; index < array.length; index++) {
+        const currentMinimum = array[minimum];
+        const candidate = array[index];
+        steps.push({
+          text: `Compare current minimum ${currentMinimum} with ${candidate}.`,
+          values: [...array],
+          active: [minimum, index],
+          eliminated: sorted,
+        });
+        if (candidate < currentMinimum) minimum = index;
+      }
+      if (minimum !== start) [array[start], array[minimum]] = [array[minimum], array[start]];
+      sorted.push(start);
+      steps.push({
+        text: `Place ${array[start]} in position ${start}.`,
+        values: [...array],
+        active: [start],
+        eliminated: sorted.slice(0, -1),
+      });
+    }
+    steps.push({ text: `Sorting complete: [${array.join(', ')}].`, values: array });
+    sortAnswer(config.answer, 'SORTED ARRAY', `[${array.join(', ')}]`);
+    sortStepList(config.steps, steps);
+    return;
+  }
+
+  const target = Number($('#' + config.target).value);
+  if (!Number.isFinite(target)) throw Error('Enter a valid target value.');
+
+  let found = -1;
+  if (kind === 'linear') {
+    for (let index = 0; index < values.length; index++) {
+      const isFound = values[index] === target;
+      steps.push({
+        text: `Check index ${index}: is ${values[index]} equal to ${target}? ${isFound ? 'Yes.' : 'No.'}`,
+        values: [...values],
+        active: isFound ? [] : [index],
+        eliminated: Array.from({ length: index }, (_, previous) => previous),
+        found: isFound ? index : -1,
+      });
+      if (isFound) {
+        found = index;
+        break;
+      }
+    }
+  } else {
+    const array = [...values].sort((a, b) => a - b);
+    steps.push({ text: `Binary search needs sorted data. Use [${array.join(', ')}].`, values: array });
+    let low = 0;
+    let high = array.length - 1;
+    while (low <= high) {
+      const middle = Math.floor((low + high) / 2);
+      const value = array[middle];
+      const isFound = value === target;
+      const eliminated = array.map((_, index) => index).filter(index => index < low || index > high);
+      steps.push({
+        text: `Range ${low}–${high}; middle index ${middle} contains ${value}${isFound ? ', the target.' : '.'}`,
+        values: array,
+        active: isFound ? [] : [middle],
+        eliminated,
+        found: isFound ? middle : -1,
+      });
+      if (isFound) {
+        found = middle;
+        break;
+      }
+      if (value < target) low = middle + 1;
+      else high = middle - 1;
+    }
+    values.splice(0, values.length, ...array);
+  }
+
+  const indexText = found < 0 ? 'Not found' : `Index ${found}`;
+  const answerText = found < 0 ? 'Not found' : `Found<span>${indexText}</span>`;
+  sortAnswer(config.answer, 'SEARCH RESULT', answerText);
+  sortStepList(config.steps, steps.length ? steps : [{ text: 'The list is empty.', values: [] }]);
+}
