@@ -1,0 +1,72 @@
+.truth-card {
+    border-top: 1px solid var(--line)
+}
+
+.logic-two {
+    display: none !important
+}
+
+.prime-badge.is-prime {
+    background: #e7f5ec;
+    color: #287443 !important
+}
+
+.prime-badge.is-not-prime {
+    background: #fceaea;
+    color: #b83d3d !important
+}
+
+.brand-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1;
+    font-family: Georgia, 'Times New Roman', serif;
+    padding: 0
+}
+
+.brand-mark {
+    font-weight: 400
+}
+
+.set-lab #setResult.set-result {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    background: #eaf1f8;
+    border-left: 3px solid #173b68;
+    color: #173b68;
+    font-family: 'DM Sans', sans-serif;
+    padding: 14px 17px
+}
+
+.set-result-label {
+    font-size: 9px;
+    letter-spacing: .6px;
+    color: #527297;
+    font-weight: 700
+}
+
+.set-lab #setResult .set-result-value {
+    font: 700 22px Georgia, serif;
+    color: #173b68
+}
+
+.set-lab #setResult.set-result small {
+    font: 10px 'DM Sans', sans-serif;
+    color: #718096
+}
+
+.module-head:after {
+    right: 2%;
+    top: -5px
+}
+
+@media(max-width:620px) {
+    .module-head:after {
+        right: 2%;
+        top: -3px
+    }
+}

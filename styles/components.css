@@ -1,0 +1,296 @@
+}
+
+.concepts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+    margin: 24px 0
+}
+
+.concept {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px
+}
+
+.concept b {
+    font: 700 14px Manrope;
+    color: var(--navy)
+}
+
+.concept p {
+    font-size: 12px;
+    color: #778496;
+    line-height: 1.5;
+    margin: 8px 0 0
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    border-radius: 12px;
+    padding: 22px;
+    margin: 16px 0
+}
+
+.card h2 {
+    font: 700 17px Manrope;
+    margin: 0 0 5px
+}
+
+.card h3 {
+    font: 700 14px Manrope;
+    margin: 0 0 7px
+}
+
+.subtle {
+    color: #7b8797;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 6px 0 15px
+}
+
+.eyebrow {
+    margin: 0 0 7px
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px
+}
+
+.form-grid.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #516073;
+    margin-bottom: 6px
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    border: 1px solid #dce3eb;
+    border-radius: 7px;
+    background: #fff;
+    padding: 11px 12px;
+    font: 14px 'DM Sans';
+    color: var(--ink);
+    outline: none
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #7193bb;
+    box-shadow: 0 0 0 3px #173b6812
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px
+}
+
+.btn {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 10px 14px;
+    background: white;
+    color: #42536a;
+    font: 600 12px 'DM Sans';
+    cursor: pointer
+}
+
+.btn:hover,
+.btn.selected {
+    background: var(--blue);
+    color: var(--navy);
+    border-color: #cad9e9
+}
+
+.btn.primary {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: white
+}
+
+.btn.primary:hover {
+    background: #0f2e54
+}
+
+.result {
+    margin-top: 14px;
+    border-radius: 8px;
+    background: #f5f8fb;
+    padding: 13px 15px;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 46px
+}
+
+.result.success {
+    background: var(--green)
+}
+
+.result.error {
+    background: var(--red);
+    color: #8b3232
+}
+
+.result:empty {
+    display: none
+}
+
+.result strong {
+    color: var(--navy)
+}
+
+.steps {
+    padding-left: 21px;
+    margin: 8px 0 0;
+    color: #536274
+}
+
+.steps li {
+    padding: 3px 0
+}
+
+.section-title {
+    font: 700 18px Manrope;
+    margin: 26px 0 12px
+}
+
+.venn-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(210px, .8fr);
+    align-items: center;
+    gap: 14px
+}
+
+.venn {
+    width: 100%;
+    max-height: 290px
+}
+
+.set-list {
+    font-size: 12px;
+    line-height: 1.9;
+    color: #627185
+}
+
+.table-wrap {
+    overflow: auto
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px
+}
+
+th,
+td {
+    text-align: center;
+    padding: 11px;
+    border-bottom: 1px solid var(--line)
+}
+
+th {
+    background: #f6f8fb;
+    color: #536274;
+    font-weight: 700
+}
+
+td.true {
+    background: var(--green);
+    color: #27613c;
+    font-weight: 700
+}
+
+td.false {
+    background: #f3f5f7;
+    color: #748092
+}
+
+.visual-array {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 11px
+}
+
+.array-chip {
+    min-width: 38px;
+    padding: 11px 9px;
+    text-align: center;
+    background: #eaf1f8;
+    color: var(--navy);
+    border-radius: 7px;
+    font-weight: 700
+}
+
+.array-chip.hot {
+    background: #ffe9c9;
+    color: #854c03
+}
+
+.array-chip.found {
+    background: #d7f1df;
+    color: #206338
+}
+
+.graph-area {
+    width: 100%;
+    background: #f7f9fc;
+    border-radius: 10px;
+    min-height: 270px
+}
+
+.graph-area svg {
+    width: 100%;
+    height: 270px
+}
+
+.stat-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 10px 0
+}
+
+.stat {
+    background: #f6f8fb;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 12px
+}
+
+.stat b {
+    font: 700 17px Manrope;
+    color: var(--navy);
+    display: block
+}
+
+.below-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px
+}
+
+.menu-toggle {
+    display: none
+}
+
+.drawer-shade {
+    display: none
+}
