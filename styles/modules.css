@@ -643,6 +643,16 @@
     display: none
 }
 
+.venn-stage.is-empty > .venn,
+.venn-stage.is-empty > .venn-legend,
+.venn-card.is-empty .set-list {
+    display: none !important;
+}
+
+.venn-empty.show {
+    z-index: 1;
+}
+
 .subset-check {
     position: relative;
     padding: 2px 0 15px;
