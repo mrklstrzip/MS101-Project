@@ -76,6 +76,7 @@
     }
 
     .concepts {
+        grid-template-columns: 1fr;
         gap: 9px
     }
 
@@ -429,6 +430,8 @@
 }
 
 .concepts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     margin: 12px 0 18px
 }
 
