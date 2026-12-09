@@ -1,3 +1,4 @@
+/* Small visual overrides for specific controls and result states. */
 .truth-card {
   border-top: 1px solid var(--line);
 }

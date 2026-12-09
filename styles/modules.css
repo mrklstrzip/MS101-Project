@@ -1,3 +1,4 @@
+/* Module layouts, module-specific details, and responsive behavior. */
 @media (max-width: 850px) {
   .shell {
     grid-template-columns: 220px 1fr;

@@ -1,3 +1,5 @@
+// Graph Theory module code: graph editing, representations, and shortest-path calculations.
+// Builds the former Module 5 Graph Theory workspace; it is not linked in the current four-module menu.
 function graphView() {
   return (
     head(4) +
@@ -11,6 +13,7 @@ function graphView() {
   );
 }
 
+// Draws weighted edges and vertices, then refreshes the adjacency list and matrix.
 function renderGraph() {
   const vs = graph.vertices,
     edges = graph.edges,
@@ -75,6 +78,7 @@ function renderGraph() {
   );
 }
 
+// Adds/removes graph data or runs Dijkstra’s algorithm for a shortest path.
 function graphRun(kind) {
   const a = $("#fromVertex")?.value,
     b = $("#toVertex")?.value;

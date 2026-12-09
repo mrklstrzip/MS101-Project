@@ -1,3 +1,5 @@
+// Module 1: parse sets, calculate set operations, and update the Venn diagram.
+// Creates Module 1’s input controls, operation buttons, result panel, and Venn diagram.
 function setsView() {
   let body = `<div class="form-grid">${input("setA", "Set A", "1, 2, 3")}${input("setB", "Set B", "2, 3, 4")}</div><div class="set-errors"><span id="setAError"></span><span id="setBError"></span></div><div class="actions operation-tabs">${[
     ["union", "Union"],
@@ -23,6 +25,7 @@ function setsView() {
   );
 }
 
+// Reads comma-separated values, trims whitespace, and removes duplicate elements.
 function parseSet(id) {
   let v = $("#" + id).value.trim();
   if (!v) return [];
@@ -37,6 +40,7 @@ function parseSet(id) {
   ];
 }
 
+// Calculates the three Venn regions and updates the selected operation’s labels and result.
 function updateSetsLegacy() {
   let a, b;
   try {
@@ -101,6 +105,7 @@ function updateSetsLegacy() {
   }
 }
 
+// Validates both sets and hides the diagram when either set has no elements.
 function updateSetsLayout() {
   updateSetsLegacy();
   const a = parseSet("setA"),
@@ -150,6 +155,7 @@ function updateSetsLayout() {
   }
 }
 
+// Draws the set-region labels in the SVG; the newer diagram updater adjusts their spacing afterward.
 function updateSetsDiagramLegacy() {
   updateSetsLayout();
   const a = parseSet("setA"),
@@ -181,6 +187,7 @@ function updateSetsDiagramLegacy() {
   }
 }
 
+// Updates the visible result set whenever a set value or operation changes.
 function updateSets() {
   updateSetsDiagram();
   const a = parseSet("setA"),
@@ -211,6 +218,7 @@ function updateSets() {
   box.innerHTML = `<span class="set-result-label">${symbol}</span><strong class="set-result-value">{ ${text.map(esc).join(", ")} }</strong><small>${help}</small>`;
 }
 
+// Repositions every diagram value and adjusts label spacing so larger sets remain readable.
 function updateSetsDiagram() {
   updateSetsDiagramLegacy();
   const a = parseSet("setA"),

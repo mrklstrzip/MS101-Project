@@ -1,3 +1,5 @@
+// Shared module data, UI helpers, state, navigation, and page rendering.
+// The four lessons currently available from the sidebar, with their titles and summaries.
 const modules = [
   [
     "sets",
@@ -20,6 +22,7 @@ const modules = [
     "See how algorithms organize and find values in a list.",
   ],
 ];
+// Shared interaction state: selected module, set operation, truth-table operator, and graph data.
 let current = 0,
   op = "union",
   truthOp = "and",
@@ -35,6 +38,7 @@ let current = 0,
     ],
   },
   path = [];
+// Short DOM selector and HTML-escaping helpers used by the module scripts.
 const $ = (s) => document.querySelector(s),
   esc = (s) =>
     String(s).replace(
@@ -49,6 +53,7 @@ const $ = (s) => document.querySelector(s),
         })[c],
     );
 
+// Returns the inline icon markup associated with a module.
 function moduleIcon(name) {
   const icons = {
     sets: "∪",
@@ -64,6 +69,7 @@ function moduleIcon(name) {
 
   return icons[name];
 }
+// Builds the sidebar buttons from the module list and marks the active lesson.
 function nav() {
   $("#moduleNav").innerHTML = modules
     .map(
@@ -73,6 +79,7 @@ function nav() {
     .join("");
 }
 
+// Shared HTML builders keep module headings, concept cards, forms, and result cards consistent.
 function head(i) {
   return `<header class="module-head" data-module-number="0${i + 1}"><div class="module-id">MODULE 0${i + 1}</div><h1>${modules[i][1]}</h1><p>${modules[i][2]}</p></header>`;
 }
@@ -93,6 +100,7 @@ function algorithmCard(kicker, title, desc, body, id) {
   return `<section class="card algorithm-card"><p class="eyebrow">${kicker}</p><h2>${title}</h2><p class="subtle">${desc}</p>${body}<div class="algorithm-output" id="${id}"></div></section>`;
 }
 
+// Replaces the main content with the selected module and refreshes its dynamic elements.
 function render() {
   nav();
   $("#app").innerHTML = [

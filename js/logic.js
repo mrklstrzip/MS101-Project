@@ -1,3 +1,5 @@
+// Module 3: truth-table generation, logical expression evaluation, and equivalence checking.
+// Creates Module 3’s operator cards, truth-table panel, and equivalence checker.
 function logicView() {
   return (
     head(2) +
@@ -25,6 +27,7 @@ function logicView() {
   );
 }
 
+// Generates every possible True/False assignment for the supplied variables.
 function truthRows(vars) {
   return Array.from({ length: 2 ** vars.length }, (_, i) =>
     Object.fromEntries(
@@ -33,6 +36,7 @@ function truthRows(vars) {
   );
 }
 
+// Converts the supported words and symbols into a Boolean expression and evaluates it.
 function evalExpr(src, env) {
   let s = src
     .replace(/\bIMPLIES\b/gi, " IMP ")
@@ -65,10 +69,12 @@ function evalExpr(src, env) {
   return !!Function(`"use strict";return (${s})`)();
 }
 
+// Builds an HTML table and colors Boolean results as TRUE or FALSE.
 function table(headers, rows) {
   return `<table><thead><tr>${headers.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x) => `<td class="${typeof x === "boolean" ? (x ? "true" : "false") : ""}">${typeof x === "boolean" ? (x ? "True" : "False") : esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
 
+// Calculates and displays the selected operator’s complete truth table.
 function renderTruth() {
   const vars = truthOp === "not" ? ["P"] : ["P", "Q"];
   const rows = truthRows(vars).map((r) => {
@@ -110,6 +116,7 @@ function renderTruth() {
     .forEach((b) => b.classList.toggle("active", b.dataset.truth === truthOp));
 }
 
+// Handles single-expression logic actions and forwards other shared actions.
 function runMain(action) {
   if (action === "evalExpr") {
     try {
@@ -129,6 +136,7 @@ function runMain(action) {
   }
   runLegacy(action);
 }
+// Compares expressions row by row for logical equivalence; sends other actions to their handlers.
 function run(action) {
   if (action !== "equiv") {
     runMain(action);
@@ -156,6 +164,7 @@ function run(action) {
   }
 }
 
+// Finds the propositional variables used in an expression, excluding operator words.
 function variablesIn(source) {
   const cleaned = source.replace(/\b(?:AND|OR|NOT|IMPLIES|IFF)\b/gi, " ");
   return [...new Set(cleaned.match(/[P-Z]/g) || [])].sort();

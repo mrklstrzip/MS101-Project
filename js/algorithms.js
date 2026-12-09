@@ -1,3 +1,5 @@
+// Module 2: GCD, LCM, factorial, and prime-checking calculations with explanations.
+// Creates Module 2’s four number-algorithm tools and their input/result areas.
 function algorithmsView() {
   return (
     head(1) +
@@ -11,6 +13,7 @@ function algorithmsView() {
   );
 }
 
+// Euclidean algorithm: repeatedly divide and carry the remainder until it reaches zero.
 function gcd(a, b, steps = []) {
   a = Math.abs(a);
   b = Math.abs(b);
@@ -22,6 +25,7 @@ function gcd(a, b, steps = []) {
   return [a, steps];
 }
 
+// Parses a comma-separated numeric list and reports invalid input.
 function listNums() {
   let s = $("#numbers").value.trim();
   if (!s) throw Error("Enter at least one number.");
@@ -31,6 +35,7 @@ function listNums() {
   return a;
 }
 
+// Displays a result or validation error, formatting algorithm steps where needed.
 function show(id, html, error = false) {
   let e = $("#" + id);
   if (["gcdOut", "lcmOut", "factOut", "primeOut"].includes(id) && !error) {
@@ -65,6 +70,7 @@ function show(id, html, error = false) {
   e.innerHTML = html;
 }
 
+// Dispatches calculation actions, builds their explanations, and routes them to result panels.
 function runLegacy(action) {
   try {
     if (action === "gcd" || action === "lcm") {

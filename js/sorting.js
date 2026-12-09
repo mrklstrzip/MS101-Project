@@ -1,3 +1,5 @@
+// Module 4: sorting and searching algorithms with step-by-step visual traces.
+// Creates Module 4’s sorting and searching controls and step panels.
 function sortView() {
   const bubbleForm = input(
     "bubbleNumbers",
@@ -35,6 +37,7 @@ function sortView() {
   );
 }
 
+// Reusable card markup for one sorting or searching activity.
 function sortCard(kicker, title, description, form, buttonText, action) {
   return `<section class="card sort-card">
     <p class="eyebrow">${kicker}</p>
@@ -47,6 +50,7 @@ function sortCard(kicker, title, description, form, buttonText, action) {
   </section>`;
 }
 
+// Validates and parses the comma-separated values used by a sorting/searching activity.
 function readSortNumbers(id) {
   const raw = $("#" + id).value.trim();
   if (!raw) throw Error("Enter at least one number.");
@@ -58,6 +62,7 @@ function readSortNumbers(id) {
   return values;
 }
 
+// Renders one array state and highlights active, found, or eliminated values.
 function sortNumberRow(
   values,
   { active = [], eliminated = [], found = -1 } = {},
@@ -77,6 +82,7 @@ function sortNumberRow(
     .join("")}</div>`;
 }
 
+// Displays the ordered explanation and array state for each algorithm step.
 function sortStepList(id, steps) {
   const container = $("#" + id);
   container.innerHTML = `<ol class="sort-steps">${steps
@@ -89,12 +95,14 @@ function sortStepList(id, steps) {
     .join("")}</ol>`;
 }
 
+// Updates the summary result shown above an algorithm’s step list.
 function sortAnswer(id, label, value) {
   const answer = $("#" + id);
   answer.className = "sort-answer";
   answer.innerHTML = `<span>${label}</span><strong>${value}</strong>`;
 }
 
+// Runs Bubble Sort, Selection Sort, Linear Search, or Binary Search and records each step.
 function sortRun(kind) {
   const configs = {
     bubble: {

@@ -1,3 +1,4 @@
+/* Global theme and shared entry point for the modular stylesheets. */
 @import url("./styles/foundation.css");
 @import url("./styles/components.css");
 @import url("./styles/modules.css");
