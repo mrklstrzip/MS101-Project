@@ -2,14 +2,6 @@
 
 An interactive learning application for practicing core discrete mathematics topics. The project uses HTML, CSS, and JavaScript and runs in a web browser without a build step or backend.
 
-## Getting started
-
-1. Download or clone the repository.
-2. Open `index.html` in a modern web browser.
-3. Select one of the four modules from the sidebar and try the sample inputs or enter your own values.
-
-The interface and calculations run in the browser. Google Fonts is used when an internet connection is available; system fallback fonts are provided.
-
 ## Learning modules
 
 ### Module 1: Set Operations
