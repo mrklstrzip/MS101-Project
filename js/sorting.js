@@ -14,6 +14,12 @@ function sortView() {
 
   return (
     head(3) +
+    concepts([
+      ["Bubble sort", "Swap neighboring values that are out of order."],
+      ["Selection sort", "Select the smallest remaining value each pass."],
+      ["Linear search", "Check each value from left to right."],
+      ["Binary search", "Halve a sorted search range at each step."],
+    ]) +
     `<div class="sort-legend" aria-label="Step colors">
         <span><i class="legend-current"></i>Currently comparing</span>
         <span><i class="legend-eliminated"></i>Eliminated</span>
@@ -25,7 +31,7 @@ function sortView() {
         ${sortCard("CHECK EACH VALUE", "Linear Search", "Inspect values from left to right until the target is found.", linearForm, "Search Using Linear Search", "linear")}
         ${sortCard("DIVIDE THE SEARCH RANGE", "Binary Search", "Sort the list, inspect its middle, and eliminate half the remaining values.", binaryForm, "Search Using Binary Search", "binary")}
       </div>
-      <footer class="page-footer"><span>Discrete Math Learning Hub</span><span>Built for active learning</span></footer>`
+      <footer class="page-footer"><span>Discrete Math Learning Hub</span><span>Interactive Learning Application</span></footer>`
   );
 }
 

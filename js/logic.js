@@ -1,6 +1,13 @@
 function logicView() {
   return (
     head(2) +
+    concepts([
+      ["AND", "Both propositions must be true."],
+      ["OR", "At least one proposition must be true."],
+      ["NOT", "Reverses a proposition’s truth value."],
+      ["Implication", "If P is true, then Q must be true."],
+      ["Biconditional", "True when both propositions have the same value."],
+    ]).replace('class="concepts"', 'class="concepts logic-concepts"') +
     `<section class="card truth-card"><p class="eyebrow">DYNAMIC TRUTH TABLE GENERATOR</p><h2>See every possible outcome</h2><div class="truth-layout"><div><p class="subtle">Select an operation. The table updates immediately with every possible input combination.</p><div class="operation-tiles">${[
       ["and", "P ∧ Q", "AND"],
       ["or", "P ∨ Q", "OR"],
@@ -14,7 +21,7 @@ function logicView() {
       )
       .join(
         "",
-      )}</div><div class="truth-note"><b id="truthSymbol">P ∧ Q</b><span id="truthDescription">Explore the AND operation across all inputs.</span></div></div><div class="table-wrap" id="truthTable"></div></div></section>${algorithmCard("COMPARE EVERY INPUT", "Logical Equivalence Checker", "Two expressions are equivalent only when their outputs match for every truth-value combination.", `<div class="equiv-inputs">${input("expr1", "Expression 1", "P AND Q")}${input("expr2", "Expression 2", "Q AND P")}</div><div class="actions"><button class="btn primary" data-action="equiv">Check Equivalence</button></div><div class="result" id="equivOut"></div>`, "")}<footer class="page-footer"><span>Discrete Math Learning Hub</span><span>Built for active learning</span></footer>`
+      )}</div><div class="truth-note"><b id="truthSymbol">P ∧ Q</b><span id="truthDescription">Explore the AND operation across all inputs.</span></div></div><div class="table-wrap" id="truthTable"></div></div></section>${algorithmCard("COMPARE EVERY INPUT", "Logical Equivalence Checker", "Two expressions are equivalent only when their outputs match for every truth-value combination.", `<div class="equiv-inputs">${input("expr1", "Expression 1", "P AND Q")}${input("expr2", "Expression 2", "Q AND P")}</div><div class="actions"><button class="btn primary" data-action="equiv">Check Equivalence</button></div><div class="result" id="equivOut"></div>`, "")}<footer class="page-footer"><span>Discrete Math Learning Hub</span><span>Interactive Learning Application</span></footer>`
   );
 }
 
