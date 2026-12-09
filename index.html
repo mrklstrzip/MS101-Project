@@ -1,40 +1,49 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#173b68" />
+    <title>Discrete Math Learning Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#173b68">
-  <title>Discrete Math Learning Hub</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-
-<body>
-  <header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="Open modules">☰</button>
-    <div class="brand-mark">∑</div>
-    <div><strong>Discrete Math Learning Hub</strong><small>Interactive Learning Application</small></div>
-    <div class="top-spacer"></div>
-    <div class="lesson-now"><span>Current lesson</span><b id="currentLesson">Set Operations</b></div>
-  </header>
-  <div class="shell">
-    <aside class="sidebar" id="sidebar">
-      <div class="side-label">COURSE CONTENT</div>
-      <p class="side-caption">5 learning modules</p>
-      <nav id="moduleNav" aria-label="Course modules"></nav>
-      <div class="tip"><b>Learning tip</b>
-        <p>Try your own values and follow each step—not just the final result.</p>
+  <body>
+    <header class="topbar">
+      <button id="menuToggle" class="menu-toggle" aria-label="Open modules">
+        ☰
+      </button>
+      <div class="brand-mark">∑</div>
+      <div>
+        <strong>Discrete Math Learning Hub</strong
+        ><small>Interactive Learning Application</small>
       </div>
-    </aside>
-    <main id="app" class="main" tabindex="-1"></main>
-  </div>
-  <div id="drawerShade" class="drawer-shade"></div>
-  <script src="js/app.js"></script>
-  <script src="js/sets.js"></script>
-  <script src="js/algorithms.js"></script>
-  <script src="js/logic.js"></script>
-  <script src="js/sorting.js"></script>
-  <script src="js/graph.js"></script>
-  <script src="js/events.js"></script>
-</body>
-
+      <div class="top-spacer"></div>
+      <div class="lesson-now">
+        <span>Current lesson</span><b id="currentLesson">Set Operations</b>
+      </div>
+    </header>
+    <div class="shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="side-label">COURSE CONTENT</div>
+        <p class="side-caption">5 learning modules</p>
+        <nav id="moduleNav" aria-label="Course modules"></nav>
+        <div class="tip">
+          <b>Learning tip</b>
+          <p>
+            Try your own values and follow each step—not just the final result.
+          </p>
+        </div>
+      </aside>
+      <main id="app" class="main" tabindex="-1"></main>
+    </div>
+    <div id="drawerShade" class="drawer-shade"></div>
+    <script src="js/app.js"></script>
+    <script src="js/sets.js"></script>
+    <script src="js/algorithms.js"></script>
+    <script src="js/logic.js"></script>
+    <script src="js/sorting.js"></script>
+    <script src="js/graph.js"></script>
+    <script src="js/events.js"></script>
+  </body>
 </html>
