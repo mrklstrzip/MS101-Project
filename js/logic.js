@@ -3,13 +3,16 @@
 function logicView() {
   return (
     head(2) +
-    concepts([
-      ["AND", "Both propositions must be true."],
-      ["OR", "At least one proposition must be true."],
-      ["NOT", "Reverses a proposition’s truth value."],
-      ["Implication", "If P is true, then Q must be true."],
-      ["Biconditional", "True when both propositions have the same value."],
-    ]).replace('class="concepts"', 'class="concepts logic-concepts"') +
+    concepts(
+      [
+        ["AND", "Both propositions must be true."],
+        ["OR", "At least one proposition must be true."],
+        ["NOT", "Reverses a proposition’s truth value."],
+        ["Implication", "If P is true, then Q must be true."],
+        ["Biconditional", "True when both propositions have the same value."],
+      ],
+      "logic-concepts",
+    ) +
     `<section class="card truth-card"><p class="eyebrow">DYNAMIC TRUTH TABLE GENERATOR</p><h2>See every possible outcome</h2><div class="truth-layout"><div><p class="subtle">Select an operation. The table updates immediately with every possible input combination.</p><div class="operation-tiles">${[
       ["and", "P ∧ Q", "AND"],
       ["or", "P ∨ Q", "OR"],
