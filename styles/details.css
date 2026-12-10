@@ -1,4 +1,4 @@
-/* Small visual overrides for specific controls and result states. */
+/* Extra styles for selected controls and results. */
 .truth-card {
   border-top: 1px solid var(--line);
 }

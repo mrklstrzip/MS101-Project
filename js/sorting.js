@@ -1,5 +1,5 @@
-// Module 4: sorting and searching algorithms with step-by-step visual traces.
-// Creates Module 4’s sorting and searching controls and step panels.
+// Module 4 sorting and searching activities.
+// Builds the Module 4 page.
 function sortView() {
   const bubbleForm = input(
     "bubbleNumbers",
@@ -37,7 +37,7 @@ function sortView() {
   );
 }
 
-// Reusable card markup for one sorting or searching activity.
+// Builds a card for one activity.
 function sortCard(kicker, title, description, form, buttonText, action) {
   return `<section class="card sort-card">
     <p class="eyebrow">${kicker}</p>
@@ -50,7 +50,7 @@ function sortCard(kicker, title, description, form, buttonText, action) {
   </section>`;
 }
 
-// Validates and parses the comma-separated values used by a sorting/searching activity.
+// Reads the number list and checks for errors.
 function readSortNumbers(id) {
   const raw = $("#" + id).value.trim();
   if (!raw) throw Error("Enter at least one number.");
@@ -62,7 +62,7 @@ function readSortNumbers(id) {
   return values;
 }
 
-// Renders one array state and highlights active, found, or eliminated values.
+// Shows the numbers and highlights the ones being checked.
 function sortNumberRow(
   values,
   { active = [], eliminated = [], found = -1 } = {},
@@ -82,7 +82,7 @@ function sortNumberRow(
     .join("")}</div>`;
 }
 
-// Displays the ordered explanation and array state for each algorithm step.
+// Shows the steps in order.
 function sortStepList(id, steps) {
   const container = $("#" + id);
   container.innerHTML = `<ol class="sort-steps">${steps
@@ -95,14 +95,14 @@ function sortStepList(id, steps) {
     .join("")}</ol>`;
 }
 
-// Updates the summary result shown above an algorithm’s step list.
+// Updates the answer above the steps.
 function sortAnswer(id, label, value) {
   const answer = $("#" + id);
   answer.className = "sort-answer";
   answer.innerHTML = `<span>${label}</span><strong>${value}</strong>`;
 }
 
-// Runs Bubble Sort, Selection Sort, Linear Search, or Binary Search and records each step.
+// Runs the selected sort or search and saves each step.
 function sortRun(kind) {
   const configs = {
     bubble: {
@@ -133,6 +133,7 @@ function sortRun(kind) {
   const steps = [];
 
   if (kind === "bubble") {
+    // Bubble Sort swaps neighboring numbers that are out of order.
     const array = [...values];
     for (let pass = 0; pass < array.length; pass++) {
       let swapped = false;
@@ -167,6 +168,7 @@ function sortRun(kind) {
   }
 
   if (kind === "selection") {
+    // Selection Sort finds the smallest remaining number and moves it into place.
     const array = [...values];
     const sorted = [];
     steps.push({
@@ -210,6 +212,7 @@ function sortRun(kind) {
 
   let found = -1;
   if (kind === "linear") {
+    // Linear Search checks each number until it finds the target.
     for (let index = 0; index < values.length; index++) {
       const isFound = values[index] === target;
       steps.push({
@@ -225,6 +228,7 @@ function sortRun(kind) {
       }
     }
   } else {
+    // Binary Search sorts the numbers, then checks half the remaining list each time.
     const array = [...values].sort((a, b) => a - b);
     steps.push({
       text: `Binary search needs sorted data. Use [${array.join(", ")}].`,
@@ -233,6 +237,7 @@ function sortRun(kind) {
     let low = 0;
     let high = array.length - 1;
     while (low <= high) {
+      // Keep the half that could contain the target.
       const middle = Math.floor((low + high) / 2);
       const value = array[middle];
       const isFound = value === target;

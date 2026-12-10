@@ -1,4 +1,4 @@
-/* Module layouts, module-specific details, and responsive behavior. */
+/* Layout and styles for the learning modules. */
 @media (max-width: 850px) {
   .shell {
     grid-template-columns: 220px 1fr;
@@ -300,7 +300,7 @@
   }
 }
 
-/* Module dashboard alignment tuned to the supplied reference screens */
+/* Align the module cards. */
 .shell {
   max-width: none;
   grid-template-columns: 264px minmax(0, 1fr);
@@ -558,7 +558,7 @@
   }
 }
 
-/* Venn diagram details: redraw outlines above the overlapping fills */
+/* Keep the circle outlines visible over the fills. */
 .venn-stage {
   min-height: 375px;
   overflow: visible;
@@ -709,7 +709,7 @@
   font-family: "DM Sans", sans-serif;
 }
 
-/* Module 2 calculator dashboard */
+/* Module 2 styles. */
 .algorithm-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -848,7 +848,7 @@
   }
 }
 
-/* Module 4 sorting and searching lab */
+/* Module 4 styles. */
 .sort-legend {
   display: flex;
   flex-wrap: wrap;
@@ -1080,7 +1080,7 @@
   }
 }
 
-/* Module 3 truth table and expression workspace */
+/* Module 3 styles. */
 
 .nav-icon svg {
   width: 22px;
@@ -1123,6 +1123,330 @@
 @media (max-width: 620px) {
   .logic-concepts {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Module 5 styles. */
+.graph-concepts {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 12px;
+}
+
+.graph-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+}
+
+.graph-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 95px;
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+}
+
+.graph-stat span {
+  color: #587594;
+  font-size: 9px;
+}
+
+.graph-stat b {
+  color: var(--navy);
+  font: 700 18px Manrope, sans-serif;
+}
+
+.graph-summary > p {
+  margin: 0 0 0 6px;
+  color: #587594;
+  font-size: 10px;
+}
+
+.graph-summary > p b {
+  color: var(--navy);
+}
+
+.graph-layout,
+.graph-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(330px, 0.78fr);
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 20px;
+}
+
+.graph-layout .card,
+.graph-bottom-grid .card {
+  min-width: 0;
+  margin: 0;
+}
+
+.graph-visual-card h2,
+.graph-control-card h2,
+.graph-data-card h2,
+.graph-path-card h2 {
+  margin: 0 0 14px;
+}
+
+.graph-area {
+  display: grid;
+  min-height: 500px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #d6e1eb;
+  border-radius: 11px;
+  background-color: #fbfcfe;
+  background-image: radial-gradient(#d6e2ed 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.graph-area svg {
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+}
+
+.graph-empty {
+  color: #758ba3;
+  font-size: 15px;
+}
+
+.graph-legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding-top: 14px;
+  color: #587594;
+  font-size: 9px;
+}
+
+.graph-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.graph-legend i {
+  width: 22px;
+  height: 2px;
+  background: #91a5b9;
+}
+
+.graph-legend .path-key {
+  height: 7px;
+  background: #00965e;
+}
+
+.graph-control-group {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.graph-control-group > p {
+  margin: 0 0 12px;
+  color: var(--navy);
+  font-size: 12px;
+}
+
+.graph-control-group > label,
+.graph-control-group .form-grid label {
+  display: block;
+  margin: 0 0 7px;
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.graph-add-row,
+.graph-remove-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.graph-add-row input,
+.graph-remove-row select {
+  flex: 1;
+  min-width: 0;
+}
+
+.graph-control-group .form-grid {
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.graph-control-group > input {
+  margin-bottom: 12px;
+}
+
+.graph-control-group > .btn {
+  display: block;
+}
+
+.graph-remove-row {
+  margin-bottom: 12px;
+}
+
+.graph-reset {
+  width: 100%;
+  margin-top: 16px;
+  background: white;
+  color: var(--navy);
+}
+
+.graph-action-error:not(:empty) {
+  margin-top: 10px;
+  color: #9b3939;
+  font-size: 11px;
+}
+
+.graph-data-card > p:not(.eyebrow) {
+  margin: 16px 0 10px;
+  color: var(--navy);
+  font-size: 12px;
+}
+
+.adjacency-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.adjacency-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: #f4f7fa;
+  color: #587594;
+  font-size: 9px;
+}
+
+.adjacency-node {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 10px;
+}
+
+.graph-path-card > .subtle {
+  margin: 0 0 14px;
+}
+
+.graph-path-card > .btn {
+  margin-top: 12px;
+}
+
+.graph-path-result:empty {
+  display: none;
+}
+
+.graph-path-answer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--navy);
+  border-radius: 8px;
+  background: #e8f1f7;
+  color: #587594;
+  font-size: 11px;
+}
+
+.graph-path-answer strong {
+  color: var(--navy);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.graph-path-steps {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.graph-path-steps > b {
+  color: var(--navy);
+  font-size: 9px;
+  letter-spacing: 0.6px;
+}
+
+.graph-path-steps .steps {
+  font-size: 10px;
+}
+
+@media (max-width: 1050px) {
+  .graph-concepts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .graph-layout,
+  .graph-bottom-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(290px, 0.9fr);
+    gap: 14px;
+  }
+
+  .graph-area,
+  .graph-area svg {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 760px) {
+  .graph-concepts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .graph-layout,
+  .graph-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .graph-area,
+  .graph-area svg {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 520px) {
+  .graph-concepts {
+    grid-template-columns: 1fr;
+  }
+
+  .graph-summary {
+    flex-wrap: wrap;
+  }
+
+  .graph-summary > p {
+    width: 100%;
+    margin: 4px 0 0;
+  }
+
+  .graph-area,
+  .graph-area svg {
+    min-height: 280px;
+  }
+
+  .adjacency-list {
+    grid-template-columns: 1fr;
+  }
+
+  .graph-path-answer {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 

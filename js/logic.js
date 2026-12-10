@@ -1,5 +1,5 @@
-// Module 3: truth-table generation, logical expression evaluation, and equivalence checking.
-// Creates Module 3’s operator cards, truth-table panel, and equivalence checker.
+// Module 3 logic calculations and truth tables.
+// Builds the Module 3 page.
 function logicView() {
   return (
     head(2) +
@@ -27,8 +27,9 @@ function logicView() {
   );
 }
 
-// Generates every possible True/False assignment for the supplied variables.
+// Makes every possible True/False combination.
 function truthRows(vars) {
+  // Use each row number to make one True/False combination.
   return Array.from({ length: 2 ** vars.length }, (_, i) =>
     Object.fromEntries(
       vars.map((v, j) => [v, !(i & (1 << (vars.length - j - 1)))]),
@@ -36,8 +37,9 @@ function truthRows(vars) {
   );
 }
 
-// Converts the supported words and symbols into a Boolean expression and evaluates it.
+// Reads and evaluates a logic expression.
 function evalExpr(src, env) {
+  // Convert the words and symbols to a standard form.
   let s = src
     .replace(/\bIMPLIES\b/gi, " IMP ")
     .replace(/\bIFF\b/gi, " IFF ")
@@ -52,6 +54,7 @@ function evalExpr(src, env) {
     .replace(/\bOR\b/gi, "||")
     .replace(/\bNOT\b/gi, "!")
     .replace(/\bIFF\b/gi, "===")
+    // This comparison gives implication its True/False rules.
     .replace(/\bIMP\b/gi, "<=");
   for (const [v, b] of Object.entries(env))
     s = s.replace(new RegExp(`\\b${v}\\b`, "g"), String(b));
@@ -60,6 +63,7 @@ function evalExpr(src, env) {
       "Use variables such as P and Q with AND, OR, NOT, IMPLIES, or IFF.",
     );
   s = s.replace(/true/g, "true").replace(/false/g, "false");
+  // IFF is true when both sides have the same answer.
   if (/===/.test(s)) {
     let parts = s
       .split("===")
@@ -69,14 +73,15 @@ function evalExpr(src, env) {
   return !!Function(`"use strict";return (${s})`)();
 }
 
-// Builds an HTML table and colors Boolean results as TRUE or FALSE.
+// Builds a table showing the True/False results.
 function table(headers, rows) {
   return `<table><thead><tr>${headers.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x) => `<td class="${typeof x === "boolean" ? (x ? "true" : "false") : ""}">${typeof x === "boolean" ? (x ? "True" : "False") : esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
 
-// Calculates and displays the selected operator’s complete truth table.
+// Shows the truth table for the selected operator.
 function renderTruth() {
   const vars = truthOp === "not" ? ["P"] : ["P", "Q"];
+  // Find the result for each input combination.
   const rows = truthRows(vars).map((r) => {
     const p = r.P,
       q = r.Q,
@@ -116,7 +121,7 @@ function renderTruth() {
     .forEach((b) => b.classList.toggle("active", b.dataset.truth === truthOp));
 }
 
-// Handles single-expression logic actions and forwards other shared actions.
+// Evaluates one expression or sends the action to its handler.
 function runMain(action) {
   if (action === "evalExpr") {
     try {
@@ -136,7 +141,7 @@ function runMain(action) {
   }
   runLegacy(action);
 }
-// Compares expressions row by row for logical equivalence; sends other actions to their handlers.
+// Compares two expressions and handles other logic actions.
 function run(action) {
   if (action !== "equiv") {
     runMain(action);
@@ -149,6 +154,7 @@ function run(action) {
     if (!vars.length)
       throw Error("Enter expressions using variables such as P and Q.");
     if (vars.length > 8) throw Error("Use at most 8 variables.");
+    // Compare both answers for every input combination.
     const rows = truthRows(vars).map((r) => {
       const left = evalExpr(a, r),
         right = evalExpr(b, r);
@@ -164,7 +170,7 @@ function run(action) {
   }
 }
 
-// Finds the propositional variables used in an expression, excluding operator words.
+// Finds the letter variables in an expression.
 function variablesIn(source) {
   const cleaned = source.replace(/\b(?:AND|OR|NOT|IMPLIES|IFF)\b/gi, " ");
   return [...new Set(cleaned.match(/[P-Z]/g) || [])].sort();

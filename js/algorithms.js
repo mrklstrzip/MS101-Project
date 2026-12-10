@@ -1,5 +1,5 @@
-// Module 2: GCD, LCM, factorial, and prime-checking calculations with explanations.
-// Creates Module 2’s four number-algorithm tools and their input/result areas.
+// Module 2 number calculations and explanations.
+// Builds the Module 2 page.
 function algorithmsView() {
   return (
     head(1) +
@@ -13,10 +13,11 @@ function algorithmsView() {
   );
 }
 
-// Euclidean algorithm: repeatedly divide and carry the remainder until it reaches zero.
+// Find the GCD by repeating division until the remainder is zero.
 function gcd(a, b, steps = []) {
   a = Math.abs(a);
   b = Math.abs(b);
+  // Use the divisor and remainder for the next division.
   while (b) {
     let r = a % b;
     steps.push(`${a} = ${Math.floor(a / b)} × ${b} + ${r}`);
@@ -25,7 +26,7 @@ function gcd(a, b, steps = []) {
   return [a, steps];
 }
 
-// Parses a comma-separated numeric list and reports invalid input.
+// Reads a list of numbers and reports invalid entries.
 function listNums() {
   let s = $("#numbers").value.trim();
   if (!s) throw Error("Enter at least one number.");
@@ -35,7 +36,7 @@ function listNums() {
   return a;
 }
 
-// Displays a result or validation error, formatting algorithm steps where needed.
+// Shows the answer, steps, or an error message.
 function show(id, html, error = false) {
   let e = $("#" + id);
   if (["gcdOut", "lcmOut", "factOut", "primeOut"].includes(id) && !error) {
@@ -70,7 +71,7 @@ function show(id, html, error = false) {
   e.innerHTML = html;
 }
 
-// Dispatches calculation actions, builds their explanations, and routes them to result panels.
+// Runs the requested calculation and shows its steps.
 function runLegacy(action) {
   try {
     if (action === "gcd" || action === "lcm") {
@@ -78,12 +79,14 @@ function runLegacy(action) {
         b = Number($("#" + (action === "gcd" ? "g2" : "l2")).value);
       if (!Number.isSafeInteger(a) || !Number.isSafeInteger(b))
         throw Error("Enter two whole numbers.");
+      // Find the GCD for the answer and LCM calculation.
       let [g, s] = gcd(a, b);
       if (action === "gcd")
         show(
           "gcdOut",
           `<b>GCD = ${g}</b><ol class="steps">${s.map((x) => `<li>${x}</li>`).join("") || "<li>Both numbers are zero.</li>"}</ol>`,
         );
+      // Find the LCM using the two numbers and their GCD.
       else
         show(
           "lcmOut",
@@ -94,6 +97,7 @@ function runLegacy(action) {
       if (!Number.isInteger(n) || n < 0 || n > 170)
         throw Error("Enter a whole number from 0 to 170.");
       let v = 1;
+      // Multiply the numbers from the input down to 1.
       for (let i = 2; i <= n; i++) v *= i;
       show(
         "factOut",
@@ -103,6 +107,7 @@ function runLegacy(action) {
       let n = Number($("#prime").value);
       if (!Number.isInteger(n)) throw Error("Enter an integer.");
       let d = [];
+      // Check possible divisors up to the square root.
       for (let i = 2; i <= Math.sqrt(Math.max(n, 0)); i++)
         if (n % i === 0) d.push(i);
       show(
@@ -166,6 +171,10 @@ function runLegacy(action) {
       linear: "linearOut",
       binary: "binaryOut",
       dijkstra: "pathOut",
+      addVertex: "graphActionError",
+      addEdge: "graphActionError",
+      removeVertex: "graphActionError",
+      removeEdge: "graphActionError",
     }[action];
     if (id) show(id, esc(e.message), true);
   }

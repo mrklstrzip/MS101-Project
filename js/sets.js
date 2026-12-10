@@ -1,5 +1,5 @@
-// Module 1: parse sets, calculate set operations, and update the Venn diagram.
-// Creates Module 1’s input controls, operation buttons, result panel, and Venn diagram.
+// Module 1 set calculations and Venn diagram.
+// Builds the Module 1 page.
 function setsView() {
   let body = `<div class="form-grid">${input("setA", "Set A", "1, 2, 3")}${input("setB", "Set B", "2, 3, 4")}</div><div class="set-errors"><span id="setAError"></span><span id="setBError"></span></div><div class="actions operation-tabs">${[
     ["union", "Union"],
@@ -25,7 +25,7 @@ function setsView() {
   );
 }
 
-// Reads comma-separated values, trims whitespace, and removes duplicate elements.
+// Reads the set values and removes duplicates.
 function parseSet(id) {
   let v = $("#" + id).value.trim();
   if (!v) return [];
@@ -40,7 +40,7 @@ function parseSet(id) {
   ];
 }
 
-// Calculates the three Venn regions and updates the selected operation’s labels and result.
+// Splits values into the three parts of the diagram and updates the result.
 function updateSetsLegacy() {
   let a, b;
   try {
@@ -49,6 +49,7 @@ function updateSetsLegacy() {
   } catch (e) {
     return;
   }
+  // Sort values into A only, shared, and B only.
   const onlyA = a.filter((x) => !b.includes(x)),
     both = a.filter((x) => b.includes(x)),
     onlyB = b.filter((x) => !a.includes(x)),
@@ -90,14 +91,18 @@ function updateSetsLegacy() {
   let out = $("#setResult");
   if (!out) return;
   out.className = "result";
+  // Union joins the sets and keeps each value once.
   if (op === "union")
     out.innerHTML = `<strong>A ∪ B = { ${[...new Set([...a, ...b])].join(", ")} }</strong><br>All elements from both sets are included once.`;
+  // Intersection keeps values found in both sets.
   if (op === "intersection")
     out.innerHTML = `<strong>A ∩ B = { ${both.join(", ")} }</strong><br>Only elements found in both sets are included.`;
+  // Difference keeps values from one set that are missing from the other.
   if (op === "a-b" || op === "b-a") {
     let r = op === "a-b" ? onlyA : onlyB;
     out.innerHTML = `<strong>${sym[op]} = { ${r.join(", ")} }</strong><br>Only elements in the first named set, but not the second, are included.`;
   }
+  // Check whether every value in one set is also in the other.
   if (op === "subset") {
     let ab = a.every((x) => b.includes(x)),
       ba = b.every((x) => a.includes(x));
@@ -105,7 +110,7 @@ function updateSetsLegacy() {
   }
 }
 
-// Validates both sets and hides the diagram when either set has no elements.
+// Check both sets and hide the diagram if either set is empty.
 function updateSetsLayout() {
   updateSetsLegacy();
   const a = parseSet("setA"),
@@ -155,7 +160,7 @@ function updateSetsLayout() {
   }
 }
 
-// Draws the set-region labels in the SVG; the newer diagram updater adjusts their spacing afterward.
+// Draws the labels inside the diagram.
 function updateSetsDiagramLegacy() {
   updateSetsLayout();
   const a = parseSet("setA"),
@@ -187,7 +192,7 @@ function updateSetsDiagramLegacy() {
   }
 }
 
-// Updates the visible result set whenever a set value or operation changes.
+// Update the result when an input or operation changes.
 function updateSets() {
   updateSetsDiagram();
   const a = parseSet("setA"),
@@ -218,7 +223,7 @@ function updateSets() {
   box.innerHTML = `<span class="set-result-label">${symbol}</span><strong class="set-result-value">{ ${text.map(esc).join(", ")} }</strong><small>${help}</small>`;
 }
 
-// Repositions every diagram value and adjusts label spacing so larger sets remain readable.
+// Move labels so they stay readable when there are many values.
 function updateSetsDiagram() {
   updateSetsDiagramLegacy();
   const a = parseSet("setA"),

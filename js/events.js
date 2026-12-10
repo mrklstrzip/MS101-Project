@@ -1,10 +1,10 @@
-// Connects clicks and input changes in the page to the appropriate module functions.
-// Delegated click handling routes module, set, truth-table, and calculation buttons.
+// Connects page actions to the right lesson code.
+// Sends button clicks to the right action.
 document.addEventListener("click", (event) => {
   const moduleButton = event.target.closest("[data-module]");
   if (moduleButton) {
     current = Number(moduleButton.dataset.module);
-    // Render the module the learner selected.
+    // Show the selected lesson.
     render();
     return;
   }
@@ -50,17 +50,17 @@ document.addEventListener("click", (event) => {
   }
 });
 
-// Refreshes the set results and Venn diagram as either input set is edited.
+// Update the set result and diagram when the inputs change.
 document.addEventListener("input", (event) => {
   if (event.target.id === "setA" || event.target.id === "setB") updateSets();
 });
 
-// Refreshes logic output when a truth-value selector changes.
+// Update logic results when an answer changes.
 document.addEventListener("change", (event) => {
   if (event.target.id === "truthChoice") renderTruth();
 });
 
-// Opens and closes the mobile sidebar drawer.
+// Open or close the sidebar on small screens.
 $("#menuToggle").addEventListener("click", () => {
   $("#sidebar").classList.toggle("open");
   $("#drawerShade").classList.toggle("show");
@@ -71,5 +71,5 @@ $("#drawerShade").addEventListener("click", () => {
   $("#drawerShade").classList.remove("show");
 });
 
-// Render the initial lesson after all page scripts and event handlers are loaded.
+// Show the first lesson when the page opens.
 render();

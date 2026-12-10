@@ -1,5 +1,5 @@
-// Shared module data, UI helpers, state, navigation, and page rendering.
-// The four lessons currently available from the sidebar, with their titles and summaries.
+// Shared page code.
+// The five lessons shown in the sidebar.
 const modules = [
   [
     "sets",
@@ -21,24 +21,31 @@ const modules = [
     "Sorting & Searching",
     "See how algorithms organize and find values in a list.",
   ],
+  [
+    "graph",
+    "Graph Theory",
+    "Build a weighted graph, inspect its representations, and discover shortest paths with Dijkstra’s algorithm.",
+  ],
 ];
-// Shared interaction state: selected module, set operation, truth-table operator, and graph data.
+// Values used by the page while you use the lessons.
 let current = 0,
   op = "union",
   truthOp = "and",
   sortState = null,
   graph = {
-    vertices: ["A", "B", "C", "D"],
+    vertices: ["A", "B", "C", "D", "E"],
     edges: [
-      ["A", "B", 4],
-      ["A", "C", 2],
+      ["A", "B", 2],
+      ["A", "C", 1],
       ["C", "B", 1],
-      ["B", "D", 5],
-      ["C", "D", 8],
+      ["B", "D", 2],
+      ["C", "D", 3],
+      ["D", "E", 2],
+      ["C", "E", 3],
     ],
   },
   path = [];
-// Short DOM selector and HTML-escaping helpers used by the module scripts.
+// Helpers for finding page elements and safely showing text.
 const $ = (s) => document.querySelector(s),
   esc = (s) =>
     String(s).replace(
@@ -53,7 +60,7 @@ const $ = (s) => document.querySelector(s),
         })[c],
     );
 
-// Returns the inline icon markup associated with a module.
+// Gets a module icon.
 function moduleIcon(name) {
   const icons = {
     sets: "∪",
@@ -69,7 +76,7 @@ function moduleIcon(name) {
 
   return icons[name];
 }
-// Builds the sidebar buttons from the module list and marks the active lesson.
+// Creates the sidebar lesson buttons.
 function nav() {
   $("#moduleNav").innerHTML = modules
     .map(
@@ -79,13 +86,13 @@ function nav() {
     .join("");
 }
 
-// Shared HTML builders keep module headings, concept cards, forms, and result cards consistent.
+// Helpers for building common page sections.
 function head(i) {
   return `<header class="module-head" data-module-number="0${i + 1}"><div class="module-id">MODULE 0${i + 1}</div><h1>${modules[i][1]}</h1><p>${modules[i][2]}</p></header>`;
 }
 
-function concepts(items) {
-  return `<div class="concepts">${items.map((x) => `<article class="concept"><b>${x[0]}</b><p>${x[1]}</p></article>`).join("")}</div>`;
+function concepts(items, extraClass = "") {
+  return `<div class="concepts ${extraClass}">${items.map((x) => `<article class="concept"><b>${x[0]}</b><p>${x[1]}</p></article>`).join("")}</div>`;
 }
 
 function card(title, desc, body, id) {
@@ -100,7 +107,7 @@ function algorithmCard(kicker, title, desc, body, id) {
   return `<section class="card algorithm-card"><p class="eyebrow">${kicker}</p><h2>${title}</h2><p class="subtle">${desc}</p>${body}<div class="algorithm-output" id="${id}"></div></section>`;
 }
 
-// Replaces the main content with the selected module and refreshes its dynamic elements.
+// Shows the selected lesson.
 function render() {
   nav();
   $("#app").innerHTML = [

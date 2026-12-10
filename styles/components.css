@@ -1,4 +1,4 @@
-/* Reusable styles for cards, controls, results, tables, and visual components. */
+/* Shared styles for cards, buttons, forms, and results. */
 .concepts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
